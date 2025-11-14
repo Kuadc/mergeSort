@@ -115,7 +115,8 @@ const executionSteps = [
         array: [38, 27, 43, 3, 9, 82, 10],
         highlightLines: [3, 5, 10],
         callStack: ["mergesort(arr, 0, 6)", "mergesort(arr, 0, 3)", "mergesort(arr, 0, 1)"],
-        details: "primero=0, ultimo=1.<br>central = (0+1)/2 = 0. <br> llama a merge(arr, 0, 0, 1)"
+        details: "primero=0, ultimo=1.<br>central = (0+1)/2 = 0. <br> llama a merge(arr, 0, 0, 1)",
+        changedIndices: [0, 1]
     },
     {
         step: 8,
@@ -218,7 +219,8 @@ const executionSteps = [
         array: [27, 38, 3, 43, 9, 82, 10],
         highlightLines: [3, 5, 6, 10],
         callStack: ["mergesort(arr, 0, 6)", "mergesort(arr, 0, 3)"],
-        details: "primero=0, ultimo=3. Condición 0 < 3 es verdadera.<br>central = (0+3)/2 = 1 <br>Llama a mergesort(arr, 2, 3)"
+        details: "primero=0, ultimo=3. Condición 0 < 3 es verdadera.<br>central = (0+3)/2 = 1 <br>Llama a mergesort(arr, 2, 3)",
+        changedIndices: [0,1,2, 3]
     },
     {
         step: 19,
@@ -295,12 +297,13 @@ const executionSteps = [
     },
     {
         step: 27,
-        title: "Continua Llamada 3: mergesort(arr, 4, 5)",
+        title: "Continua Llamada 3: mergesort(arr, 4, 4, 5)",
         description: "Llama a merge(arr, 4, 4, 5)` ",
         array: [3, 27, 38, 43, 9, 82, 10],
         highlightLines: [3, 5, 6, 10],
         callStack: ["mergesort(arr, 0, 6)", "mergesort(arr, 4, 6)", "mergesort(arr, 4, 5)"],
-        details: "primero=4, ultimo=5.<br>central = (4+5)/2 = 4 <br>Llama a merge(arr, 4, 4, 5)"
+        details: "primero=4, ultimo=5.<br>central = (4+5)/2 = 4 <br>Llama a merge(arr, 4, 4, 5)",
+        changedIndices: [4, 5]
     },
     {
         step: 28,
@@ -310,7 +313,7 @@ const executionSteps = [
         highlightLines: [12, 14, 16, 17, 18, 20, 22, 23, 43],
         callStack: ["mergesort(arr, 0, 6)", "mergesort(arr, 4, 6)", "mergesort(arr, 4, 5)", "merge(arr, 4, 4, 5)"],
         details: "Sub-arreglos a mezclar: {9} y {82}<br>Comparando: 9 vs 82 → tmp[4]=9, tmp[5]=82<br>Se copia a arr[4:6]<br><strong>Estado: [3, 27, 38, 43, 9, 82, 10]</strong> (sin cambios visibles)",
-        changedIndices: []
+        changedIndices: [4,5]
     },
     {
         step: 29,
@@ -346,7 +349,8 @@ const executionSteps = [
         array: [3, 27, 38, 43, 9, 82, 10],
         highlightLines: [3, 5,10],
         callStack: ["mergesort(arr, 0, 6)", "mergesort(arr, 4, 6)"],
-        details: "primero=4, ultimo=6. <br>central = (4+6)/2 = 5 <br>Llama a merge(arr, 4, 5, 6)"
+        details: "primero=4, ultimo=6. <br>central = (4+6)/2 = 5 <br>Llama a merge(arr, 4, 5, 6)",
+        changedIndices: [4, 5,6]
     },
     {
         step: 33,
@@ -374,7 +378,8 @@ const executionSteps = [
         array: [3, 27, 38, 43, 9, 10, 82],
         highlightLines: [3, 5, 10],
         callStack: ["mergesort(arr, 0, 6)"],
-        details: "primero=0, ultimo=6. central = (0+6)/2 = 3 <br>Llama a merge(arr, 0, 3, 6)"
+        details: "primero=0, ultimo=6. central = (0+6)/2 = 3 <br>Llama a merge(arr, 0, 3, 6)",
+        changedIndices: [0, 1, 2, 3, 4, 5, 6]
     },
     {
         step: 36,
@@ -427,7 +432,7 @@ function renderTraceSteps() {
         stepDiv.className = 'trace-step';
         stepDiv.id = `trace-step-${index}`;
         stepDiv.innerHTML = `
-            <h3>Paso ${step.step}: ${step.title}</h3>
+            <h3>${step.title}</h3>
             <p><strong>${step.description}</strong></p>
             <p>${step.details}</p>
         `;
